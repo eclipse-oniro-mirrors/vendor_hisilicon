@@ -28,7 +28,8 @@
         "subsystem": "hiviewdfx",
         "components": [
           { "component": "hilog_lite", "features":[] },
-          { "component": "faultloggerd", "features":[] }
+          { "component": "faultloggerd", "features":[] },
+          { "component": "hidumper_lite", "features": [] }
         ]
       },
       {
@@ -85,10 +86,10 @@
             "dsoftbus_feature_lnn_net_builder_ext=false",
             "dsoftbus_feature_lnn_lane_simplicity=true",
             "dsoftbus_feature_lnn_ledger_ext=false",
-            "dsoftbus_feature_trans_udp_file=true",
+            "dsoftbus_feature_trans_udp_file=false",
             "dsoftbus_feature_trans_proxy_file=false",
             "dsoftbus_feature_trans_proxy_channel=false",
-            "dsoftbus_feature_dfile=true"
+            "dsoftbus_feature_dfile=false"
           ]},
           { "component": "wifi", "features":[] },
           { "component": "dhcp", "features":[] },
@@ -162,7 +163,13 @@
       {
         "subsystem": "developtools",
         "components": [
-          { "component": "syscap_codec", "features":[] }
+          { "component": "syscap_codec", "features":[] },
+          {
+            "component": "hdc_lite",
+            "features": [
+              "hdc_lite_os = \"small\""
+            ]
+          }
         ]
       },
       {
