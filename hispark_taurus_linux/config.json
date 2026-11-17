@@ -164,7 +164,7 @@
         "components": [
           { "component": "syscap_codec", "features":[] },
           {
-            "component": "hdc_lite",
+            "component": "hdc",
             "features": [
               "hdc_lite_os = \"small\""
             ]
