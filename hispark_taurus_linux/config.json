@@ -13,7 +13,7 @@
       {
         "subsystem": "arkui",
         "components": [
-          { "component": "ace_engine_lite", "features":[ "" ] },
+          { "component": "ace_engine_lite", "features":[ "ace_engine_lite_enable_app_preload = true" ] },
           { "component": "ui_lite", "features":[ "ui_lite_enable_graphic_font_config = true" ] }
         ]
       },
