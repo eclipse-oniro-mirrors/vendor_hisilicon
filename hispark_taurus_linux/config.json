@@ -160,6 +160,17 @@
         ]
       },
       {
+        "subsystem": "thirdparty",
+        "components": [
+          {
+            "component": "mbedtls",
+            "features": [
+              "mbedtls_enable_ssl_srv = true"
+            ]
+          }
+        ]
+      },
+      {
         "subsystem": "developtools",
         "components": [
           { "component": "syscap_codec", "features":[] },
