@@ -177,7 +177,11 @@
           {
             "component": "hdc",
             "features": [
-              "hdc_lite_os = \"small\""
+              "hdc_lite_os = \"small\"",
+              "hdc_lite_support_tcp = true",
+              "hdc_lite_support_encrypt_tcp = true",
+              "hdc_lite_support_uart = true",
+              "hdc_lite_uart_baudrate = 115200"
             ],
             "prune_deps": {
               "components": [
