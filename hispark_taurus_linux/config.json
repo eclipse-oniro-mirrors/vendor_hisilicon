@@ -181,7 +181,10 @@
       {
         "subsystem": "distributedhardware",
         "components": [
-          { "component": "device_manager", "features":[] }
+          { "component": "device_manager", "features":[] },
+          { "component": "distributed_hardware_fwk", "features":[] },
+          { "component": "distributed_camera", "features":[] },
+          { "component": "distributed_audio", "features":[] }
         ]
       },
       {
