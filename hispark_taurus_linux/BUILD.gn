@@ -3,8 +3,56 @@
 group("hispark_taurus_linux") {
   deps = [
     "hals/utils/sys_param:vendor.para",
+    ":hiview_configs",
+    ":hiview_dispatch_rules",
+    ":hiview_listener_rules",
+    ":hiview_sys_event_def",
     "init_configs",
     "init_configs:init_fstab",
     "init_configs:init_initd",
   ]
+}
+
+# small设备hiview服务运行时配置（bin/hiview由base/hiviewdfx/hiview_lite提供，
+# lite构建无ohos_prebuilt_etc，按hiview_lite service/BUILD.gn注释约定由产品侧打包安装）
+copy("hiview_configs") {
+  sources = [
+    "hiview/event_store_config.json",
+    "hiview/hiview_platform_config",
+    "hiview/log_type.json",
+    "hiview/plugin_config",
+  ]
+  outputs = [ "$root_out_dir/system/etc/hiview/{{source_file_part}}" ]
+}
+
+# 事件路由规则（hiview_platform.cpp按pipeline名加载）：
+#   dispatch_rule/SysEventPipeline —— 事件按类型匹配进入SysEventPipeline
+#   （缺失时pipelineRules_为空，事件在PublishPipelineEvent被静默丢弃、不落盘）
+copy("hiview_dispatch_rules") {
+  sources = [ "hiview/dispatch_rule/SysEventPipeline" ]
+  outputs = [ "$root_out_dir/system/etc/hiview/dispatch_rule/{{source_file_part}}" ]
+}
+
+# 监听分发规则（hiview_platform.cpp InitPlugin按插件注册名加载）：
+#   SysEventDispatcher —— dispatcher全类型分发
+#   FaultLogPackPlugin —— 故障采集插件仅FAULT（hiview_engine README装配约定）
+copy("hiview_listener_rules") {
+  sources = [
+    "hiview/listener_rule/SysEventDispatcher",
+    "hiview/listener_rule/FaultLogPackPlugin",
+  ]
+  outputs = [ "$root_out_dir/system/etc/hiview/listener_rule/{{source_file_part}}" ]
+}
+
+# 事件定义（EventValidator校验依据，缺失时事件被拒绝不落盘）：
+#   内容取自standard hiview仓5个yaml（bundle.json hisysevent_config声明），
+#   按hiview_lite裁剪保留：仅保留small仍有上报点/仍有消费链路的定义，
+#   并补充hiview_lite特有打点（FAULTLOG_PACK_INFO/DIRTY_EVENT_CLEAR_RESULT/
+#   EXPORT_RANGE_DETAIL/HIVIEW_LOG_SVC.*等）。
+#   平文件部署：hiview_config_util.cpp UnZipConfigFile在hisysevent.zip不存在时
+#   支持平文件直拷（/system/etc/hiview/hisysevent.def ->
+#   /data/system/hiview/unzip_configs/sys_event_def/hisysevent.def）
+copy("hiview_sys_event_def") {
+  sources = [ "hiview/sys_event_def/hisysevent.def" ]
+  outputs = [ "$root_out_dir/system/etc/hiview/{{source_file_part}}" ]
 }

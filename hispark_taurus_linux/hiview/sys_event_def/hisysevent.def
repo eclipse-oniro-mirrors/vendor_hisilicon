@@ -1,0 +1,220 @@
+{
+    "HIVIEWDFX": {
+        "APP_EVENT_SEND": {
+            "__BASE": {"type": "STATISTIC", "level": "MINOR", "desc": "Number of times that the HiView successfully shares the APP_CRASH or APP_FREEZE event to an application", "preserve": true},
+            "BUNDLENAME": {"type": "STRING", "desc": "bundle name"},
+            "BUNDLEVERSION": {"type": "STRING", "desc": "bundle version"},
+            "EVENTTYPE": {"type": "UINT8", "desc": "event type"},
+            "EXTERNALLOG": {"type": "BOOL", "desc": "Whether there are log files"},
+            "FAULTCNT": {"type": "UINT8", "desc": "Number of APP_CRASH or APP_FREEZE events that are successfully shared by the HiView to applications"},
+            "RUNNINGID": {"type": "STRING", "desc": "running ID"},
+            "CRASH_TYPE": {"type": "STRING", "desc": "crash type"}
+        },
+        "PLUGIN_LOAD": {
+            "__BASE": {"type": "BEHAVIOR", "level": "CRITICAL", "tag": "hiviewPlugin", "desc": "load hiview plugin"},
+            "NAME": {"type": "STRING", "desc": "plugin name"},
+            "RESULT": {"type": "UINT32", "desc": "result of plugin loading"},
+            "DURATION": {"type": "UINT32", "desc": "loading duration"}
+        },
+        "PLUGIN_UNLOAD": {
+            "__BASE": {"type": "BEHAVIOR", "level": "CRITICAL", "tag": "hiviewPlugin", "desc": "unload hiview plugin"},
+            "NAME": {"type": "STRING", "desc": "plugin name"},
+            "RESULT": {"type": "UINT32", "desc": "result of plugin unloading"},
+            "DURATION": {"type": "UINT32", "desc": "unloading duration"}
+        },
+        "PLUGIN_STATS": {
+            "__BASE": {"type": "STATISTIC", "level": "CRITICAL", "tag": "hiviewPlugin", "desc": "statistics of events handled by plugins"},
+            "NAME": {"type": "STRING", "desc": "plugin name"},
+            "AVG_TIME": {"type": "UINT32", "desc": "average time spent"},
+            "TOP_K_TIME": {"type": "UINT32", "arrsize": 3, "desc": "K times that took the most time"},
+            "TOP_K_EVENT": {"type": "STRING", "arrsize": 3, "desc": "K events that took the most time"},
+            "TOTAL": {"type": "UINT32", "desc": "total events"}
+        },
+        "PLUGIN_FAULT": {
+            "__BASE": {"type": "FAULT", "level": "CRITICAL", "tag": "hiviewPlugin", "desc": "plugin fault", "preserve": true},
+            "NAME": {"type": "STRING", "desc": "plugin name"},
+            "REASON": {"type": "STRING", "desc": "reason of plugin fault"}
+        },
+        "PROFILE_STAT": {
+            "__BASE": {"type": "STATISTIC", "level": "CRITICAL", "desc": "hisysevent profile status"},
+            "MAX_TOTAL_COUNT": {"type": "UINT32", "desc": "maximum total count"},
+            "MAX_TOTAL_SIZE": {"type": "UINT32", "desc": "maximum total size"},
+            "DOMAINS": {"type": "STRING", "arrsize": 100, "desc": "measured domains"},
+            "DOMAIN_DETAIL": {"type": "UINT32", "arrsize": 100, "desc": "domain detail"},
+            "TOTAL_COUNT": {"type": "UINT32", "desc": "total count"},
+            "TOTAL_SIZE": {"type": "UINT32", "desc": "total size"},
+            "BREAK_COUNT": {"type": "UINT8", "desc": "break count"},
+            "BREAK_DURATION": {"type": "UINT64", "desc": "break duration"},
+            "MIN_SPEED": {"type": "UINT32", "desc": "minimum speed"},
+            "MAX_SPEED": {"type": "UINT32", "desc": "maximum speed"},
+            "REAL_COUNT": {"type": "UINT32", "arrsize": 10, "desc": "real time cost distribution"},
+            "PROCESS_COUNT": {"type": "UINT32", "arrsize": 10, "desc": "process time cost distribution"},
+            "WAIT_COUNT": {"type": "UINT32", "arrsize": 10, "desc": "wait count cost distribution"},
+            "FINISHED_COUNT": {"type": "UINT32", "desc": "finished count"},
+            "OVER_REAL_COUNT": {"type": "UINT32", "desc": "over real time benchmark count"},
+            "OVER_REAL_PCT": {"type": "UINT32", "desc": "over real time benchmark percentage"},
+            "OVER_PROC_COUNT": {"type": "UINT32", "desc": "over process time cost benchmark count"},
+            "OVER_PROC_PCT": {"type": "UINT32", "desc": "over process time cost percentage"}
+        },
+        "BREAK": {
+            "__BASE": {"type": "BEHAVIOR", "level": "CRITICAL", "desc": "hisysevent is break"},
+            "TOTAL_COUNT": {"type": "UINT32", "desc": "total count"},
+            "TOTAL_SIZE": {"type": "UINT32", "desc": "total size"},
+            "REAL_SPEED": {"type": "UINT32", "desc": "real time of handle hisysevent each second"},
+            "PROC_SPEED": {"type": "UINT32", "desc": "process time of handle hisysevent each second"},
+            "AVG_REAL_TIME": {"type": "DOUBLE", "desc": "average real time cost"},
+            "AVG_PROC_TIME": {"type": "DOUBLE", "desc": "average process time cost"},
+            "AVG_WAIT_TIME": {"type": "DOUBLE", "desc": "average wait time cost"},
+            "TOP_EVENT": {"type": "STRING", "arrsize": 3, "desc": "topN events"},
+            "TOP_EVENT_COUNT": {"type": "UINT32", "arrsize": 3, "desc": "count of topN events"},
+            "TOP_DOMAIN": {"type": "STRING", "arrsize": 3, "desc": "topN domains"},
+            "TOP_DOMAIN_COUNT": {"type": "UINT32", "arrsize": 3, "desc": "count of topN domains"}
+        },
+        "RECOVER": {
+            "__BASE": {"type": "BEHAVIOR", "level": "CRITICAL", "desc": "hisysevent is recover"},
+            "DURATION": {"type": "INT64", "desc": "recover after break duration"}
+        },
+        "EVENTS_DAILY": {
+            "__BASE": {"type": "FAULT", "level": "MINOR", "desc": "HiView daily logging data collection"},
+            "DATE": {"type": "STRING", "desc": "date when logging data is collected"}
+        },
+        "READ_UNEXPECTED_SEQ": {
+            "__BASE": {"type": "FAULT", "level": "CRITICAL", "desc": "event for reading unexpected sequence from file", "preserve": true},
+            "SEQ": {"type": "INT64", "desc": "sequence read from event sequence file"},
+            "SEQ_BACKUP": {"type": "INT64", "desc": "sequence read from event sequence backup file"},
+            "MAX_SEQ_FROM_DB_FILE": {"type": "INT64", "desc": "maximum sequence read from local db file"},
+            "IS_SEQ_FILE_EXIST": {"type": "BOOL", "desc": "tag for whether event sequence file is exist"},
+            "IS_SEQ_BACKUP_FILE_EXIST": {"type": "BOOL", "desc": "tag for whether event sequence backup file is exist"}
+        },
+        "EVENT_COUNT_OVER_THRESHOLD": {
+            "__BASE": {"type": "STATISTIC", "level": "CRITICAL", "desc": "system events cached in hiview exceeds the threshold", "preserve": true},
+            "TOP5_DOMAIN_NAME": {"type": "STRING", "arrsize": 5, "desc": "top5 domain name"},
+            "TOP5_DOMAIN_EVENT_NUM": {"type": "INT32", "arrsize": 5, "desc": "top5 domain name event"},
+            "TOTAL_CACHED_EVENTS": {"type": "INT32", "desc": "total cached events"}
+        },
+        "FAULTLOG_PACK_INFO": {
+            "__BASE": {"type": "FAULT", "level": "MINOR", "desc": "faultlog pack maintain info reported by hiview engine", "preserve": true}
+        },
+        "DIRTY_EVENT_CLEAR_RESULT": {
+            "__BASE": {"type": "STATISTIC", "level": "MINOR", "desc": "result of clearing dirty event files on boot", "preserve": true},
+            "CLEAR_RESULT": {"type": "STRING", "desc": "clear result description"},
+            "FLAG_CREATE_RESULT": {"type": "INT32", "desc": "result of creating clear flag file"}
+        },
+        "EXPORT_RANGE_DETAIL": {
+            "__BASE": {"type": "STATISTIC", "level": "MINOR", "desc": "detail of exported event sequence range", "preserve": true},
+            "BEGIN_SEQ": {"type": "INT64", "desc": "begin sequence of exported events"},
+            "END_SEQ": {"type": "INT64", "desc": "end sequence of exported events"},
+            "MAX_SEQ": {"type": "INT64", "desc": "max sequence of local event db"}
+        }
+    },
+    "HIVIEW_LOG_SVC": {
+        "PACKING_FAILED": {
+            "__BASE": {"type": "FAULT", "level": "CRITICAL", "desc": "failed to pack fault log caused by traffic overflow", "preserve": true},
+            "DOMAIN": {"type": "STRING", "desc": "domain of the event which failed to pack"},
+            "NAME": {"type": "STRING", "desc": "name of the event which failed to pack"},
+            "REASON": {"type": "STRING", "desc": "reason of packing failure"}
+        },
+        "CLEAN_PACKAGES": {
+            "__BASE": {"type": "STATISTIC", "level": "MINOR", "desc": "aged fault log files removed from faultlog dir"},
+            "NAMES": {"type": "STRING", "arrsize": 100, "desc": "names of removed files"},
+            "COUNT": {"type": "UINT32", "desc": "count of removed files"}
+        },
+        "PACKAGES_TRAFFIC": {
+            "__BASE": {"type": "STATISTIC", "level": "MINOR", "desc": "daily traffic usage of log packing per domain"},
+            "DATE": {"type": "STRING", "desc": "report date"},
+            "DOMAINS": {"type": "STRING", "arrsize": 100, "desc": "domains consuming traffic"},
+            "USEDS": {"type": "INT64", "arrsize": 100, "desc": "today used traffic of domains"},
+            "REMAINS": {"type": "INT64", "arrsize": 100, "desc": "remain traffic of domains"},
+            "COUNTS": {"type": "INT32", "arrsize": 100, "desc": "record counts of domains"}
+        }
+    },
+    "RELIABILITY": {
+        "CPP_CRASH": {
+            "__BASE": {"type": "FAULT", "level": "CRITICAL", "tag": "STABILITY", "desc": "cpp crash"},
+            "MODULE": {"type": "STRING", "desc": "module name"},
+            "VERSION": {"type": "STRING", "desc": "module version"},
+            "REASON": {"type": "STRING", "desc": "fault reason"},
+            "PID": {"type": "INT32", "desc": "cpp_crash pid"},
+            "UID": {"type": "INT32", "desc": "cpp_crash uid"},
+            "SUMMARY": {"type": "STRING", "desc": "fault summary"},
+            "FAULT_TYPE": {"type": "STRING", "desc": "fault type"},
+            "LOG_PATH": {"type": "STRING", "desc": "fault log path"},
+            "FINGERPRINT": {"type": "STRING", "desc": "unique id for grouping same fault"},
+            "HAPPEN_TIME": {"type": "INT64", "desc": "fault trigger time"},
+            "LIFETIME": {"type": "INT64", "desc": "elapse time since process start"},
+            "PANME": {"type": "STRING", "desc": "process name"},
+            "FIRST_FRAME": {"type": "STRING", "desc": "first stack info"},
+            "SECOND_FRAME": {"type": "STRING", "desc": "second stack info"},
+            "LAST_FRAME": {"type": "STRING", "desc": "last stack info"},
+            "PRE_INSTALL": {"type": "STRING", "desc": "current app pre-installe status"},
+            "FOREGROUND": {"type": "STRING", "desc": "app running status"}
+        },
+        "CPP_CRASH_NO_LOG": {
+            "__BASE": {"type": "FAULT", "level": "CRITICAL", "tag": "STABILITY", "desc": "encounter cpp crash but no log generated"},
+            "PROCESS_NAME": {"type": "STRING", "desc": "process name"},
+            "PID": {"type": "INT32", "desc": "cpp_crash_no_log pid"},
+            "UID": {"type": "INT32", "desc": "cpp_crash_no_log uid"},
+            "HAPPEN_TIME": {"type": "INT64", "desc": "fault trigger time"}
+        },
+        "CPP_CRASH_EXCEPTION": {
+            "__BASE": {"type": "FAULT", "level": "CRITICAL", "tag": "STABILITY", "desc": "encounter exception when crash dump"},
+            "PROCESS_NAME": {"type": "STRING", "desc": "process name"},
+            "PID": {"type": "INT32", "desc": "cpp_crash_exception pid"},
+            "UID": {"type": "INT32", "desc": "cpp_crash_exception uid"},
+            "HAPPEN_TIME": {"type": "INT64", "desc": "crash time"},
+            "ERROR_CODE": {"type": "INT32", "desc": "crash dump exception error code"},
+            "ERROR_MSG": {"type": "STRING", "desc": "crash dump exception error message"}
+        },
+        "ADDR_SANITIZER": {
+            "__BASE": {"type": "FAULT", "level": "CRITICAL", "tag": "STABILITY", "desc": "AddressSanitizer"},
+            "MODULE": {"type": "STRING", "desc": "module name"},
+            "VERSION": {"type": "STRING", "desc": "module version"},
+            "REASON": {"type": "STRING", "desc": "fault reason"},
+            "PID": {"type": "INT32", "desc": "pid"},
+            "UID": {"type": "INT32", "desc": "uid"},
+            "SUMMARY": {"type": "STRING", "desc": "fault summary"},
+            "FAULT_TYPE": {"type": "STRING", "desc": "fault type"},
+            "LOG_NAME": {"type": "STRING", "desc": "fault log name"},
+            "FINGERPRINT": {"type": "STRING", "desc": "unique id for grouping same fault"},
+            "HAPPEN_TIME": {"type": "INT64", "desc": "fault trigger time"},
+            "FIRST_FRAME": {"type": "STRING", "desc": "first stack info"}
+        },
+        "ADDR_SANITIZER_WARNING": {
+            "__BASE": {"type": "FAULT", "level": "CRITICAL", "tag": "STABILITY", "desc": "AddressSanitizer warning for fdsan or jemalloc"},
+            "MODULE": {"type": "STRING", "desc": "module name"},
+            "PID": {"type": "INT32", "desc": "pid"},
+            "UID": {"type": "INT32", "desc": "uid"},
+            "HAPPEN_TIME": {"type": "INT64", "desc": "fault trigger time"},
+            "REASON": {"type": "STRING", "desc": "fault reason"},
+            "SUMMARY": {"type": "STRING", "desc": "fault summary"}
+        },
+        "FILE_DELETED": {
+            "__BASE": {"type": "FAULT", "level": "CRITICAL", "tag": "STABILITY", "desc": "file deleted unexpectedly"},
+            "MODULE": {"type": "STRING", "desc": "module name"},
+            "PID": {"type": "INT32", "desc": "pid"},
+            "UID": {"type": "INT32", "desc": "uid"},
+            "HAPPEN_TIME": {"type": "INT64", "desc": "fault trigger time"},
+            "REASON": {"type": "STRING", "desc": "fault reason"},
+            "SUMMARY": {"type": "STRING", "desc": "fault summary"},
+            "INODE_ID": {"type": "UINT32", "desc": "inode id of deleted file"}
+        }
+    },
+    "PERFORMANCE": {
+        "CPU_SCENE_ENTRY": {
+            "__BASE": {"type": "BEHAVIOR", "level": "MINOR", "desc": "cpu scene entry of hiview plugin processing"},
+            "PACKAGE_NAME": {"type": "STRING", "desc": "package name"},
+            "SCENE_ID": {"type": "STRING", "desc": "scene id"},
+            "HAPPEN_TIME": {"type": "UINT64", "desc": "happen time in milliseconds"}
+        }
+    },
+    "FILEMANAGEMENT": {
+        "USER_DATA_SIZE": {
+            "__BASE": {"type": "STATISTIC", "level": "MINOR", "desc": "user data size of directories reported by hiview event publish"},
+            "COMPONENT_NAME": {"type": "STRING", "desc": "component name"},
+            "PARTITION_NAME": {"type": "STRING", "desc": "partition name"},
+            "REMAIN_PARTITION_SIZE": {"type": "UINT64", "desc": "remain size of partition"},
+            "FILE_OR_FOLDER_PATH": {"type": "STRING", "arrsize": 100, "desc": "paths of files or folders"},
+            "FILE_OR_FOLDER_SIZE": {"type": "UINT64", "arrsize": 100, "desc": "sizes of files or folders"}
+        }
+    }
+}
