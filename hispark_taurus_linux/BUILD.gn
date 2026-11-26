@@ -6,5 +6,7 @@ group("hispark_taurus_linux") {
     "init_configs",
     "init_configs:init_fstab",
     "init_configs:init_initd",
+    "//interface/sdk_c/sysroot_lite:capi_sysroot_lite",
+    "//interface/sdk_c/sysroot_lite/standalone:package",
   ]
 }
