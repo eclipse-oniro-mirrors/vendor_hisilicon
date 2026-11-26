@@ -38,4 +38,3 @@ const.product.cpu.abilist=****
 const.product.software.version="OpenHarmony 1.0.1"
 
 const.product.firstapiversion=1
-sys.dhfwk.component.daudio.enable=true
