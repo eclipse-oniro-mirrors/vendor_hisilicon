@@ -99,7 +99,10 @@
       source: mksh
       link_name: ${fs_dir}/bin/shell
   fs_make_cmd:
-    - ${root_path}/build/lite/make_rootfs/rootfsimg_linux.sh ${fs_dir} ext4
+    # TASK-58B: rootfs partition = 100 MiB (ref: ../hispark_taurus_linux_ex/emmc/boot_config_100M.txt).
+    # Capacity is passed explicitly as the 3rd arg so the global default in
+    # build/lite/make_rootfs/rootfsimg_linux.sh stays 50 MiB (no cross-product impact).
+    - ${root_path}/build/lite/make_rootfs/rootfsimg_linux.sh ${fs_dir} ext4 100
 -
   fs_dir_name: userfs
   fs_dirs:
