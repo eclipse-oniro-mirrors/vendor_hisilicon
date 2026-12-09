@@ -160,8 +160,9 @@
           { "component": "camera_screensaver_app", "features":[] }
         ]
       },
-     "subsystem": "thirdparty",
-      "components": [
+      {
+        "subsystem": "thirdparty",
+        "components": [
           {
             "component": "openhitls"
           }
