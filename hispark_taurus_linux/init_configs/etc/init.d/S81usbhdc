@@ -1,0 +1,75 @@
+#! /bin/sh
+# Bring up USB hdc link: configfs gadget + functionfs + hdcd + UDC bind.
+# Lessons baked in:
+#  - functionfs must be mounted BEFORE hdcd starts, at /dev/usb-ffs/hdc
+#    (hdcd derives basePath from the single subdir of /dev/usb-ffs)
+#  - configfs symlink MUST use a relative target (absolute path -> EPERM)
+#  - UDC may only be bound after hdcd wrote descriptors (ep1 appears)
+
+G=/sys/kernel/config/usb_gadget/g1
+UDC=100e0000.hidwc3_0
+
+# 1. configfs (idempotent)
+grep -q " /sys/kernel/config " /proc/mounts || mount -t configfs none /sys/kernel/config
+# guard: gadget subsystem must exist (g1 itself is created below, do NOT test for it)
+[ -d /sys/kernel/config/usb_gadget ] || exit 0
+
+# 1.5 teardown previous round (idempotent re-run support)
+#     ffs instance is single-shot: once descriptors consumed it stays FFS_ACTIVE
+#     forever (hdcd restart gets ESRCH/EINVAL); a fresh instance is REQUIRED.
+#     On normal boot configfs is empty and this block is a no-op.
+if [ -d $G/functions/ffs.hdc ] || grep -q " /dev/usb-ffs/hdc " /proc/mounts; then
+    killall hdcd 2>/dev/null
+    echo "" > $G/UDC 2>/dev/null
+    sleep 1
+    rm -f $G/configs/b.1/ffs.hdc
+    umount /dev/usb-ffs/hdc 2>/dev/null
+    rmdir $G/functions/ffs.hdc 2>/dev/null
+fi
+
+# 2. gadget skeleton + strings
+mkdir -p $G/strings/0x409 $G/configs/b.1/strings/0x409 $G/functions/ffs.hdc
+echo 0x12d1 > $G/idVendor
+echo 0x5000 > $G/idProduct
+echo 0x0200 > $G/bcdUSB
+echo 0x0100 > $G/bcdDevice
+echo OpenHarmony > $G/strings/0x409/manufacturer
+echo hdc > $G/strings/0x409/product
+echo 0123456789ABCDEF > $G/strings/0x409/serialnumber
+echo hdc > $G/configs/b.1/strings/0x409/configuration
+echo 500 > $G/configs/b.1/MaxPower
+
+# 3. functionfs mount at the layout hdcd expects
+mkdir -p /dev/usb-ffs/hdc
+grep -q " /dev/usb-ffs/hdc " /proc/mounts || mount -t functionfs hdc /dev/usb-ffs/hdc
+[ -e /dev/usb-ffs/hdc/ep0 ] || exit 0
+
+# 4. link function into config (relative path only!)
+cd $G/configs/b.1 || exit 0
+[ -e ffs.hdc ] || [ -L ffs.hdc ] || ln -s ../../functions/ffs.hdc ffs.hdc
+cd /
+
+# 4.5 hdcd lite property fallback: param CLI absent in rootfs, pre-seed KV
+#     (property_impl.cpp reads /data/hdc/lite_prop.cfg before param CLI)
+mkdir -p /data/hdc
+echo "persist.hdc.mode.usb=enable" > /data/hdc/lite_prop.cfg
+
+# 5. hdcd daemon (quiet: serial console stays readable)
+#    setsid: detach session so S81/rcS exit cannot HUP-kill the daemon
+# setsid /bin/hdcd >/dev/null 2>&1 &
+
+# 6. background watcher: bind UDC once hdcd has written descriptors (ep1 appears).
+#    hdcd start time is unknowable at rcS stage (init pulls it on a param hdcd
+#    itself sets late, or it is started manually), so a bounded foreground wait
+#    raced out and UDC was never bound. Poll in background, never block rcS.
+(
+    i=0
+    while [ $i -lt 120 ] && [ ! -e /dev/usb-ffs/hdc/ep1 ]; do
+        sleep 1
+        i=$((i+1))
+    done
+    if [ -e /dev/usb-ffs/hdc/ep1 ] && [ "$UDC" != "$(cat $G/UDC 2>/dev/null)" ]; then
+        echo $UDC > $G/UDC
+    fi
+) &
+exit 0
