@@ -18,6 +18,36 @@ copy("init_configs") {
     sources = [ "init_linux_3516dv300_openharmony_debug.cfg" ]
   }
   outputs = [ "$root_out_dir/etc/init.cfg" ]
+  deps = [
+    ":dhfwk_daemon_cfg",
+    ":ubsan_minimal_runtime",
+  ]
+}
+
+# DEF-APP-1-L1 fix (TASK-17): rootfs/usr/lib lacks libclang_rt.ubsan_minimal.so,
+# which libhistreamer_engine_filters.so records as NEEDED -> musl loader fails
+# media_server at exec time (init "once":1 never retries) -> camera app has no
+# service peer. The clang driver resolves this runtime for the product flags
+# (-mcpu=cortex-a7 -mfloat-abi=softfp -mfpu=neon-vfpv4, verified via
+# `clang -print-file-name=libclang_rt.ubsan_minimal.so`) to the
+# arm-linux-ohos/a7_softfp_neon-vfpv4/ variant; deploy that exact prebuilt into
+# $root_out_dir/usr/lib (fs.yml packs usr/lib into rootfs/usr/lib, is_strip).
+# SONAME of the runtime matches the NEEDED string verbatim; its own NEEDED is
+# only libc.so (already in rootfs). Path pinned to the delivery build env
+# (linux-x86_64 clang 15.0.4, D-ENV-4 remote tree).
+copy("ubsan_minimal_runtime") {
+  sources = [
+    "//prebuilts/clang/ohos/linux-x86_64/llvm/lib/clang/15.0.4/lib/arm-linux-ohos/a7_softfp_neon-vfpv4/libclang_rt.ubsan_minimal.so",
+  ]
+  outputs = [ "$root_out_dir/usr/lib/{{source_file_part}}" ]
+}
+
+# L1 distributed hardware daemon service cfg (l1-dcamera, D-VENDOR-1).
+# init(lite) scans /system/etc/init/*.cfg (services/init/lite/init.c
+# ParseCfgByPriority); fs.yml packs $root_out_dir/system into rootfs/system.
+copy("dhfwk_daemon_cfg") {
+  sources = [ "dhfwk_daemon.cfg" ]
+  outputs = [ "$root_out_dir/system/etc/init/{{source_file_part}}" ]
 }
 
 copy("init_initd") {
