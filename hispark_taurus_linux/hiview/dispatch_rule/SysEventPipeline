@@ -1,0 +1,3 @@
+{
+    "types": ["FAULT", "STATISTIC", "SECURITY", "BEHAVIOR"]
+}
