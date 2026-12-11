@@ -237,6 +237,20 @@
         "subsystem": "distributeddatamgr",
         "components": [
         ]
+      },
+      {
+        "subsystem": "ostest",
+        "components": [
+          {
+            "component": "wukong",
+            "features": [
+              "wukong_enable_ability_lite = true",
+              "wukong_enable_bundle_framework_lite = true",
+              "wukong_enable_ui_lite = true",
+              "wukong_enable_hilog_lite = true"
+            ]
+          }
+        ]
       }
     ],
     "third_party_dir": "//third_party",
