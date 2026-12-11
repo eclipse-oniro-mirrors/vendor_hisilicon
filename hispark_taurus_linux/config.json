@@ -165,7 +165,8 @@
         "components": [
           {
             "component": "openhitls"
-          }
+          },
+          { "component": "mindspore", "features": [ "mindspore_feature_nnrt_metagraph = false" ] }
         ]
       },
       {
