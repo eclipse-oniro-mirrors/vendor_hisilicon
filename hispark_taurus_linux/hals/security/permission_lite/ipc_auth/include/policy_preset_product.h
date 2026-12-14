@@ -18,30 +18,9 @@
 
 #include "policy_define.h"
 
-#define POLICY_PRODUCT 1
-/* small版hiview的SysEventService（hievent_lite的hisysevent命令行工具经samgr查询/订阅）：
-   samgr_server注册(ProcPutFeature->GetCommunicationStrategy)与消费方鉴权
-   (IsCommunicationAllowed)均要求服务出现在策略表中，否则注册被拒(EC_PERMISSION)，
-   客户端表现为hisysevent工具报"Fail to get service" */
-static FeaturePolicy sysEventServiceFeaturePolicies[] = {
-    {
-        NULL, /* 默认feature（GetDefaultFeatureApi，feature==NULL） */
-        {
-            {
-                .type = RANGE,
-                .uidMin = 0,
-                .uidMax = 9999,
-            },
-        },
-    },
-};
-
+#define POLICY_PRODUCT 0 //if config g_productPolicies,modify as 1
 static PolicySetting g_productPolicies[] = {
-    {
-        "SysEventService",
-        sysEventServiceFeaturePolicies,
-        sizeof(sysEventServiceFeaturePolicies) / sizeof(FeaturePolicy),
-    },
+
 };
 
 static int g_productPolicySize = sizeof(g_productPolicies) / sizeof(PolicySetting);

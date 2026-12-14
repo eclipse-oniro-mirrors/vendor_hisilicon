@@ -3,41 +3,8 @@
 group("hispark_taurus_linux") {
   deps = [
     "hals/utils/sys_param:vendor.para",
-    ":hiview_configs",
-    ":hiview_dispatch_rules",
-    ":hiview_listener_rules",
     "init_configs",
     "init_configs:init_fstab",
     "init_configs:init_initd",
   ]
-}
-
-# small设备hiview服务运行时配置（bin/hiview由base/hiviewdfx/hiview_lite提供，
-# lite构建无ohos_prebuilt_etc，按hiview_lite service/BUILD.gn注释约定由产品侧打包安装）
-copy("hiview_configs") {
-  sources = [
-    "hiview/event_store_config.json",
-    "hiview/hiview_platform_config",
-    "hiview/plugin_config",
-  ]
-  outputs = [ "$root_out_dir/system/etc/hiview/{{source_file_part}}" ]
-}
-
-# 事件路由规则（hiview_platform.cpp按pipeline名加载）：
-#   dispatch_rule/SysEventPipeline —— 事件按类型匹配进入SysEventPipeline
-#   （缺失时pipelineRules_为空，事件在PublishPipelineEvent被静默丢弃、不落盘）
-copy("hiview_dispatch_rules") {
-  sources = [ "hiview/dispatch_rule/SysEventPipeline" ]
-  outputs = [ "$root_out_dir/system/etc/hiview/dispatch_rule/{{source_file_part}}" ]
-}
-
-# 监听分发规则（hiview_platform.cpp InitPlugin按插件注册名加载）：
-#   SysEventDispatcher —— dispatcher全类型分发
-#   FaultLogPackPlugin —— 故障采集插件仅FAULT（hiview_engine README装配约定）
-copy("hiview_listener_rules") {
-  sources = [
-    "hiview/listener_rule/SysEventDispatcher",
-    "hiview/listener_rule/FaultLogPackPlugin",
-  ]
-  outputs = [ "$root_out_dir/system/etc/hiview/listener_rule/{{source_file_part}}" ]
 }
