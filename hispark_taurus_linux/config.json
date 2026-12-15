@@ -189,6 +189,12 @@
         "subsystem": "distributeddatamgr",
         "components": [
         ]
+      },
+      {
+        "subsystem": "thirdparty",
+        "components": [
+          { "component": "mindspore", "features": [ "mindspore_feature_nnrt_metagraph = false" ] }
+        ]
       }
     ],
     "third_party_dir": "//third_party",

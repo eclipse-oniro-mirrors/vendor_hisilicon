@@ -14,6 +14,14 @@
         - cve
         - checksum
       is_strip: TRUE
+    # bm/aa are component build outputs under dev_tools/bin; install the CLI
+    # tools into /bin from here instead of adding copy targets in BUILD.gn.
+    -
+      source_dir: ${out_path}/dev_tools/bin/bm
+      target_dir: bin
+    -
+      source_dir: ${out_path}/dev_tools/bin/aa
+      target_dir: bin
     -
       source_dir: libs
       target_dir: lib
@@ -99,7 +107,7 @@
       source: mksh
       link_name: ${fs_dir}/bin/shell
   fs_make_cmd:
-    - ${root_path}/build/lite/make_rootfs/rootfsimg_linux.sh ${fs_dir} ext4
+    - ${root_path}/build/lite/make_rootfs/rootfsimg_linux.sh ${fs_dir} ext4 100
 -
   fs_dir_name: userfs
   fs_dirs:
@@ -110,7 +118,7 @@
       source_dir: data
       target_dir: data
   fs_make_cmd:
-    - ${root_path}/build/lite/make_rootfs/rootfsimg_linux.sh ${fs_dir} ext4
+    - ${root_path}/build/lite/make_rootfs/rootfsimg_linux.sh ${fs_dir} ext4 256
 -
   fs_dir_name: userdata
   fs_make_cmd:
