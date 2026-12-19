@@ -67,7 +67,7 @@ copy("init_fstab") {
   outputs = [ "$root_out_dir/etc/{{source_file_part}}" ]
 }
 
-# FEAT-20260729-001: runtime app-preload config, installed to
+# runtime app-preload config, installed to
 # /etc/bytecode_cache_config.json (bytecode_cache_config.h
 # BC_CACHE_CONFIG_PATH) and consumed by the ability manager service
 # (idle preload loop) and the app tasks (preload/suspend/resume pipeline).
