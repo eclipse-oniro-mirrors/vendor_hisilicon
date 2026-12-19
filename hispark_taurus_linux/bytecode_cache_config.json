@@ -1,14 +1,7 @@
 {
-    "preloadApps": [
-        {
-            "bundleName": "com.example.myapplication",
-            "preloadMode": 3,
-            "preloadPages": ["pages/index/index"]
-        }
-    ],
-    "heapMode": 2,
-    "staticHeapCount": 1,
+    "preloadApps": [],
     "maxCachedPages": 5,
     "idleCheckInterval": 10,
-    "idleThreshold": 10
+    "memWatermarkKB": 32768,
+    "cpuLoadThreshold": 80
 }
