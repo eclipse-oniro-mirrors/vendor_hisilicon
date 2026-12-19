@@ -28,7 +28,8 @@
         "subsystem": "hiviewdfx",
         "components": [
           { "component": "hilog_lite", "features":[] },
-          { "component": "faultloggerd", "features":[] }
+          { "component": "faultloggerd", "features":[] },
+          { "component": "hidumper_lite", "features": [] }
         ]
       },
       {
@@ -160,9 +161,55 @@
         ]
       },
       {
+        "subsystem": "thirdparty",
+        "components": [
+          {
+            "component": "openhitls"
+          },
+          { "component": "mindspore", "features": [ "mindspore_feature_nnrt_metagraph = false" ] }
+        ]
+      },
+      {
         "subsystem": "developtools",
         "components": [
-          { "component": "syscap_codec", "features":[] }
+          { "component": "syscap_codec", "features":[] },
+          {
+              "component": "hdc",
+              "features": [
+                "hdc_lite_os = \"small\"",
+                "hdc_lite_support_tcp = false",
+                "hdc_lite_support_encrypt_tcp = true",
+                "hdc_lite_support_uart = false",
+                "hdc_lite_uart_baudrate = 115200"
+              ],
+              "prune_deps": {
+                "components": [
+                  "init",
+                  "c_utils",
+                  "faultloggerd",
+                  "hitrace",
+                  "hilog",
+                  "ipc",
+                  "ability_base",
+                  "ability_runtime",
+                  "common_event_service",
+                  "window_manager",
+                  "ylong_runtime",
+                  "selinux",
+                  "openssl",
+                  "libusb",
+                  "libuv",
+                  "os_account",
+                  "user_auth_framework",
+                  "pin_auth",
+                  "rust_rust-openssl",
+                  "huks",
+                  "rust_libc",
+                  "hisysevent",
+                  "i18n"
+                ]
+              }
+            }
         ]
       },
       {
@@ -181,7 +228,10 @@
       {
         "subsystem": "distributedhardware",
         "components": [
-          { "component": "device_manager", "features":[] }
+          { "component": "device_manager", "features":[] },
+          { "component": "distributed_hardware_fwk", "features":[] },
+          { "component": "distributed_camera", "features":[] },
+          { "component": "distributed_audio", "features":[] }
         ]
       },
       {

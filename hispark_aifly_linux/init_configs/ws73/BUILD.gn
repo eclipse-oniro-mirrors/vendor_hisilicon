@@ -42,10 +42,17 @@ copy("ws73_cfg") {
   outputs = [ "$root_out_dir/etc/ws73_cfg.ini" ]
 }
 
+# WS73 driver load script (kept with the kernel ko sources), run by init.cfg: exec /bin/insmod_ws73
+copy("insmod_ws73") {
+  sources = [ "//device/board/hisilicon/hispark_aifly/kernel/ws73/insmod_ws73" ]
+  outputs = [ "$root_out_dir/bin/{{source_file_part}}" ]
+}
+
 group("ws73") {
   deps = [
     ":ws73_bin",
     ":ws73_cfg",
+    ":insmod_ws73",
     ":sle_samples",
     ":ble_samples",
   ]
