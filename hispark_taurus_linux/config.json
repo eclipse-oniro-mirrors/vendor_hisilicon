@@ -144,7 +144,7 @@
       {
         "subsystem": "bundlemanager",
         "components": [
-          { "component": "bundle_framework_lite", "features":[] }
+          { "component": "bundle_framework_lite", "features":["bundle_framework_lite_enable_resource_symlink = true", "bundle_framework_lite_enable_hap_cleanup = true"] }
         ]
       },
       {
