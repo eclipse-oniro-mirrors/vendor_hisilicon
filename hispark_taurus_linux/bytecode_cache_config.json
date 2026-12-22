@@ -1,0 +1,7 @@
+{
+    "preloadApps": [],
+    "maxCachedPages": 5,
+    "idleCheckInterval": 10,
+    "memWatermarkKB": 32768,
+    "cpuLoadThreshold": 80
+}

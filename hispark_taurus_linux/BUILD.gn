@@ -4,6 +4,7 @@ group("hispark_taurus_linux") {
   deps = [
     "hals/utils/sys_param:vendor.para",
     "init_configs",
+    "init_configs:bytecode_cache_config",
     "init_configs:init_fstab",
     "init_configs:init_initd",
   ]
