@@ -1,0 +1,34 @@
+{
+  "name": "@ohos/product_ipcamera_hispark_aifly_linux",
+  "description": "product bundle for ipcamera_hispark_aifly_linux.",
+  "version": 3.2,
+  "license": "Apache License 2.0",
+  "segment": {
+    "destPath": "vendor/hisilicon/hispark_aifly_linux"
+  },
+  "component": {
+    "name": "product_ipcamera_hispark_aifly_linux",
+    "subsystem": "product_ipcamera_hispark_aifly_linux",
+    "adapted_system_type": [
+      "small"
+    ],
+    "deps": {
+      "components": [
+        "nnrt_lite",
+        "drivers_interface_nnrt_lite",
+        "hdf_core",
+        "mindspore"
+      ],
+      "third_party": []
+    },
+    "build": {
+      "sub_component": [
+        "//vendor/hisilicon/hispark_aifly_linux:hispark_aifly_linux",
+        "//vendor/hisilicon/hispark_aifly_linux/hals/audio:hdf_audio_config",
+        "//vendor/hisilicon/hispark_aifly_linux/dhcp_client:dhcp_client_lite"
+      ],
+      "inner_kits": [],
+      "test": []
+    }
+  }
+}
