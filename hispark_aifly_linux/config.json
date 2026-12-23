@@ -65,7 +65,8 @@
         { "component": "drivers_peripheral_input", "features":[
           "drivers_peripheral_input_feature_lite_support_test = true",
           "drivers_peripheral_input_feature_hotplug_safe_remove = true"
-        ] }
+        ] },
+        { "component": "drivers_interface_nnrt_lite", "features":[] }
       ]
     },
     {
@@ -147,6 +148,11 @@
       "components": [
         { "component": "camera_sample_app", "features":[] },
         { "component": "camera_screensaver_app", "features":[] }
+      ]
+    },{
+      "subsystem": "nnrt_lite",
+      "components": [
+        { "component": "nnrt_lite", "features":[] }
       ]
     },{
       "subsystem": "thirdparty",

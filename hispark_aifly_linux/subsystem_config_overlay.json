@@ -1,0 +1,6 @@
+{
+  "nnrt_lite": {
+    "path": "device/soc/hisilicon/common/hal/ai/nnrt_lite",
+    "name": "nnrt_lite"
+  }
+}
