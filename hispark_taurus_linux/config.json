@@ -108,6 +108,7 @@
           { "component": "hdf_core", "features":[ "hdf_core_platform_test_support = true" ] },
           { "component": "drivers_tools", "features":[] },
           { "component": "drivers_adapter", "features":[] },
+          { "component": "drivers_interface_nnrt_lite", "features":[] },
           { "component": "drivers_peripheral_display", "features":[] },
           { "component": "drivers_peripheral_input", "features":[
             "drivers_peripheral_input_feature_lite_support_test = true"
@@ -228,6 +229,12 @@
         ]
       },
       {
+        "subsystem": "nnrt_lite",
+        "components": [
+          { "component": "nnrt_lite", "features":[] }
+        ]
+      },
+      {
         "subsystem": "distributedhardware",
         "components": [
           { "component": "device_manager", "features":[] }
@@ -241,7 +248,7 @@
       {
         "subsystem": "thirdparty",
         "components": [
-          { "component": "mindspore", "features": [ "mindspore_feature_nnrt_metagraph = false" ] }
+          { "component": "mindspore", "features":[] }
         ]
       }
     ],

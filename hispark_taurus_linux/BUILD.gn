@@ -2,6 +2,9 @@
 
 group("hispark_taurus_linux") {
   deps = [
+    "//device/soc/hisilicon/common/hal/ai/nnrt_lite:media_inference_service",
+    "//device/soc/hisilicon/common/hal/ai/nnrt_lite:nnrt_device_service",
+    "media_inference:media_server_ai_inference",
     "hals/utils/sys_param:vendor.para",
     "init_configs",
     "init_configs:init_fstab",
