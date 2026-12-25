@@ -37,7 +37,8 @@
               "ui_lite_enable_flex_layout_config = true",
               "ui_lite_enable_slider_config = true",
               "ui_lite_enable_svg_component_config = true",
-              "ui_lite_enable_gradient_capability = true"
+              "ui_lite_enable_gradient_capability = true",
+              "ui_lite_xcomponent_enable = true"
             ]
           }
         ]
