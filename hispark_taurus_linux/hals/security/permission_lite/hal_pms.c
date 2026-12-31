@@ -57,6 +57,8 @@ static const PermissionDef g_permissions[] = {
     {"ohos.permission.WRITE_MEDIA_AUDIO",     USER_GRANT,    NOT_RESTRICTED,    CAP_NOT_BINDED},
     {"ohos.permission.WRITE_MEDIA_IMAGES",    USER_GRANT,    NOT_RESTRICTED,    CAP_NOT_BINDED},
     {"ohos.permission.WRITE_MEDIA_VIDEO",     USER_GRANT,    NOT_RESTRICTED,    CAP_NOT_BINDED},
+    // hiviewdfx
+    {"ohos.permission.READ_DFX_SYSEVENT",     SYSTEM_GRANT,    NOT_RESTRICTED,    CAP_NOT_BINDED},
 };
 
 static unsigned char *GetCId(void)

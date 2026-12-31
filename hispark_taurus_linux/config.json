@@ -29,7 +29,9 @@
         "components": [
           { "component": "hilog_lite", "features":[] },
           { "component": "faultloggerd", "features":[] },
-          { "component": "hidumper_lite", "features": [] }
+          { "component": "hidumper_lite", "features": [] },
+          { "component": "hievent_lite", "features":[] },
+          { "component": "hiview_lite", "features":[] }
         ]
       },
       {
